@@ -1,5 +1,71 @@
 <!DOCTYPE html>
-<meta charset="utf-8">
-<title>Alan Sammarone</title>
-<meta http-equiv="refresh" content="0; url=cv.pdf">
-<a href="cv.pdf">CV</a>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alan Sammarone, Software Engineer</title>
+  <meta name="description" content="Software engineer in Amsterdam. I turn machine learning prototypes into systems that hold up in production.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Alan Sammarone, Software Engineer">
+  <meta property="og:description" content="I turn machine learning prototypes into systems that hold up in production.">
+  <meta property="og:url" content="https://alansammarone.github.io/">
+  <meta property="og:image" content="https://alansammarone.github.io/portrait.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Cpath fill='%232a86cf' d='M0 1h1v1H0zM1 1h1v1H1zM1 0h1v1H1zM2 0h1v1H2z'/%3E%3Cpath fill='%238b98a6' d='M0 0h1v1H0zM2 2h1v1H2z'/%3E%3C/svg%3E">
+  <link rel="preload" href="mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img class="portrait" src="portrait.jpg" alt="Alan Sammarone" width="288" height="288">
+    <div>
+      <h1>Alan Sammarone</h1>
+      <p class="tagline">I turn machine learning prototypes into systems that hold up in production.</p>
+      <p class="prose">
+        I’m a software engineer and lapsed physicist living in Amsterdam, and I only understand things
+        once I’ve built a worse version of them.
+      </p>
+      <nav aria-label="Profiles">
+        <a class="button" href="cv.pdf">Résumé</a>
+        <a href="https://www.linkedin.com/in/a-sammarone/">LinkedIn</a>
+        <a href="https://github.com/alansammarone">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>Toolkit</h2>
+      <dl>
+        <div>
+          <dt>Machine learning</dt>
+          <dd>PyTorch, JAX, XGBoost, computer vision, weak supervision, Triton, vLLM</dd>
+        </div>
+        <div>
+          <dt>LLMs and generative</dt>
+          <dd>Claude API, MCP, RAG with pgvector, LangGraph, fine-tuning, Flux, WAN</dd>
+        </div>
+        <div>
+          <dt>Backend and data</dt>
+          <dd>Python, FastAPI, Rust, C, Postgres, Kafka, NATS, Redis, Spark</dd>
+        </div>
+        <div>
+          <dt>Infrastructure</dt>
+          <dd>Terraform, Kubernetes, Docker, AWS, Azure, GitHub Actions</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Outside work</h2>
+      <p class="prose">
+        So far that includes
+        <a href="https://github.com/alansammarone/kernel-rust">a minimal kernel in Rust</a> and
+        <a href="https://github.com/alansammarone/mandelbrot">a Mandelbrot renderer in C</a>. I also
+        made <a href="https://github.com/alansammarone/oolog">a log tool that helps AI agents debug</a>,
+        and that one is meant to be used.
+      </p>
+    </section>
+  </main>
+</body>
+</html>

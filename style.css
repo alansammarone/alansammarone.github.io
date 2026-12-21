@@ -1,0 +1,159 @@
+@font-face {
+  font-family: "Mona Sans";
+  src: url("mona-sans.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --ground: #f4f7f9;
+  --ink: #171d24;
+  --quiet: #566371;
+  --accent: #1f78c1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #1a2028;
+    --ink: #eef2f5;
+    --quiet: #9ba8b5;
+    --accent: #63b3ee;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  max-width: 67rem;
+  margin-inline: auto;
+  padding: clamp(3rem, 12vh, 8rem) 1.5rem clamp(4rem, 12vh, 8rem);
+  background: var(--ground);
+  color: var(--quiet);
+  font: 400 1.0625rem/1.6 "Mona Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-wrap: pretty;
+}
+
+.portrait {
+  display: block;
+  width: 9rem;
+  height: auto;
+  margin-bottom: 2rem;
+  border-radius: 50%;
+}
+
+h1,
+.tagline {
+  font-size: clamp(1.875rem, 5.2vw, 3.25rem);
+  font-stretch: 108%;
+  line-height: 1.12;
+  letter-spacing: -0.024em;
+  text-wrap: balance;
+}
+
+h1,
+h2,
+dt {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.prose {
+  max-width: 37rem;
+}
+
+.tagline + .prose {
+  margin-top: 1.75rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem clamp(1.1rem, 4vw, 1.75rem);
+  margin-top: 2.25rem;
+  font-weight: 500;
+}
+
+section {
+  margin-top: clamp(4.5rem, 14vh, 8rem);
+}
+
+h2 {
+  margin-bottom: 2rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-stretch: 108%;
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+}
+
+dl {
+  display: grid;
+  gap: 2rem 3rem;
+}
+
+a {
+  color: var(--ink);
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.button {
+  padding: 0.55rem 1.35rem;
+  border-radius: 2rem;
+  background: var(--ink);
+  color: var(--ground);
+  text-decoration: none;
+}
+
+.button:hover {
+  background: color-mix(in srgb, var(--ink) 86%, var(--ground));
+}
+
+.button:focus-visible {
+  border-radius: 2rem;
+}
+
+@media (min-width: 34rem) {
+  dl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 50rem) {
+  header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: clamp(2.5rem, 6vw, 5rem);
+  }
+
+  .portrait {
+    order: 1;
+    width: clamp(14rem, 27vw, 18rem);
+    margin-bottom: 0;
+  }
+}
+
+@media (min-width: 64rem) {
+  dl {
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 2.5rem;
+  }
+}
