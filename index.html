@@ -68,5 +68,25 @@
     </section>
   </main>
   <script async src="https://gc.zgo.at/count.v5.js" data-goatcounter="https://alansammarone.goatcounter.com/count" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+  <script>
+    // Counts visits without cookies or stored IP addresses.
+    const optedOut = () => {
+      try {
+        return localStorage.getItem("skipgc") === "t";
+      } catch (error) {
+        if (error.name === "SecurityError") return false; // Storage is turned off in this browser.
+        throw error;
+      }
+    };
+    const record = (event) => fetch("https://visits.asammarone.workers.dev/", {
+      method: "POST", mode: "no-cors", keepalive: true,
+      body: JSON.stringify({ event, page: location.pathname, referrer: document.referrer }),
+    });
+    if (!optedOut()) {
+      const resume = document.querySelector('a[href="cv.pdf"]');
+      record("view");
+      for (const press of ["click", "auxclick"]) resume.addEventListener(press, () => record("resume"));
+    }
+  </script>
 </body>
 </html>
